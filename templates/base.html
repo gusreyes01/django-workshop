@@ -1,10 +1,19 @@
 {% load static %}
-<html>
-    <head>
-        <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
-    </head>
-    <body>
-        {% block content %}
-        {% endblock %}
-    </body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Aplicación didáctica de películas con Django.">
+    <title>{% block title %}Taller de Django{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'app.css' %}">
+  </head>
+  <body>
+    <header>
+      <a href="{% url 'movies:movie_list' %}">Taller de Django</a>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
 </html>

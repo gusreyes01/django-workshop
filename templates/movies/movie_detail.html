@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
+{% block title %}{{ movie.name }} · Taller de Django{% endblock %}
 {% block content %}
-    <h1>Detalle Película</h1>
-    <h3>{{ movie.name }}</h3>
-    <h3>{{ movie.get_ranking_display }}</h3>
+  <a href="{% url 'movies:movie_list' %}">← Volver</a>
+  <h1>{{ movie.name }}</h1>
+  <p>Calificación: {{ movie.get_ranking_display|default:"Sin calificación" }}</p>
 {% endblock %}

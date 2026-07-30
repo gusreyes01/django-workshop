@@ -1,0 +1,44 @@
+:root {
+  color: #172033;
+  background: #f6f8fc;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #ccd4e1;
+}
+
+header a {
+  color: #234bb3;
+  font-weight: 800;
+}
+
+main {
+  padding: 3rem 0;
+}
+
+a:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.movie-list {
+  padding: 0;
+  list-style: none;
+}
+
+.movie-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #dce2eb;
+}

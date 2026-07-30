@@ -1,13 +1,17 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
+{% block title %}Películas · Taller de Django{% endblock %}
 {% block content %}
-    <h1>Películas</h1>
-    <table class="table table-stripped">
-    {% for movie in movies %}
-        <tr>
-            <td><a href="{% url 'movie_detail' movie.pk %}">{{ movie.name }}</a></td>
-            <td>{{ movie.get_ranking_display }}</td>
-        </tr>
-    {% endfor %}
-    </table>
+  <h1>Películas</h1>
+  {% if movies %}
+    <ul class="movie-list">
+      {% for movie in movies %}
+        <li>
+          <a href="{% url 'movies:movie_detail' movie.pk %}">{{ movie.name }}</a>
+          <span>{{ movie.get_ranking_display|default:"Sin calificación" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay películas disponibles.</p>
+  {% endif %}
 {% endblock %}
